@@ -1,94 +1,138 @@
-# Speech to Text Converter
+# Speech-to-Text Transcription
 
 ## Project Overview
-This project is a simple speech-to-text tool built using Python. It takes an audio recording as input and converts the spoken content into text using a pretrained speech recognition model.
+
+A Python-based speech-to-text application that converts spoken content from audio recordings into written text using the SpeechRecognition library and Google's pretrained speech recognition service.
+
+The application supports multiple languages and allows users to save the recognized transcription to a text file.
+
+## Problem Statement
+
+Manually converting audio recordings into text can be time-consuming. This project provides a simple way to convert speech recordings into text using an existing speech recognition service.
 
 ## Technologies Used
+
 - Python
-- SpeechRecognition library
+- SpeechRecognition
 - Google Speech Recognition API
 
 ## Features
-- Accepts an audio file path from the user
-- Displays supported languages with number-based selection
-- Converts speech from audio into text
-- Saves the recognized text into a user-defined output file
-- Uses `output.txt` as the default output file if no name is entered
-- Handles invalid file paths
-- Handles invalid language choices
 
-## How It Works
-1. The user enters the path of an audio file.
-2. The program checks whether the audio file exists.
-3. The program displays available languages with numbers.
-4. The user selects a language by entering a number.
-5. The program reads the audio file.
-6. The audio is sent to a pretrained speech recognition system.
-7. The recognized text is displayed in the terminal.
-8. The user enters an output file name.
-9. If no output file name is entered, the text is saved to `output.txt`.
+- Accepts an audio file path from the user.
+- Provides number-based language selection.
+- Supports English, Telugu, Hindi, Tamil, and Kannada.
+- Converts speech from audio recordings into text.
+- Displays the recognized transcription in the terminal.
+- Saves the transcription to a user-defined output file.
+- Uses `output.txt` as the default output file.
+- Handles invalid file paths and language selections.
+- Handles common speech recognition errors.
 
 ## Supported Languages
 
-| Language | Code |
-|---|---|
-| English | en-US |
-| Telugu | te-IN |
-| Hindi | hi-IN |
-| Tamil | ta-IN |
-| Kannada | kn-IN |
+| Language | Language Code |
+| -------- | ------------- |
+| English  | en-US         |
+| Telugu   | te-IN         |
+| Hindi    | hi-IN         |
+| Tamil    | ta-IN         |
+| Kannada  | kn-IN         |
+
+## How It Works
+
+1. The user provides the path to an audio file.
+2. The application validates whether the file exists.
+3. The user selects a language from the available options.
+4. The application loads the audio recording.
+5. The SpeechRecognition library processes the audio.
+6. The audio is submitted to Google's speech recognition service.
+7. The recognized text is displayed in the terminal.
+8. The user provides an output filename.
+9. The transcription is saved as a UTF-8 text file.
 
 ## Project Structure
 
 ```text
-speech to text/
+speech-to-text-transcription/
+│
 ├── audio/
 │   └── sample.wav
+│
 ├── main.py
-├── output.txt
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── output.txt
+```
 
-## How To Run
-Create and activate a virtual environment:
+## Installation and Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sindhupriya-k/speech-to-text-transcription.git
+cd speech-to-text-transcription
+```
+
+### 2. Create a virtual environment
+
+```bash
+py -3.11 -m venv venv
+```
+
+### 3. Activate the virtual environment
+
+For Windows PowerShell:
 
 ```powershell
-py -3.11 -m venv venv
 .\venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
 python main.py
+```
 
-
+Follow the terminal prompts to select the audio file, language, and output filename.
 
 ## Limitations
-- Works best with clear speech recordings.
-- Accuracy may reduce for songs, background music, noisy audio, or unclear pronunciation.
-- Requires an internet connection because it uses Google Speech Recognition.
-- The tool transcribes speech but does not translate it.
--Long audio files may not work well in the current version.
+
+- Requires an internet connection to access Google's speech recognition service.
+- Recognition accuracy depends on audio quality, pronunciation, and background noise.
+- Songs and recordings with background music may produce less accurate results.
+- The current implementation processes the audio recording as a whole.
+- Very long audio recordings may not work reliably.
+- The application transcribes speech but does not translate it into another language.
 
 ## Future Improvements
-- Add support for more languages.
-- Add support for MP3, AAC, and M4A audio formats.
-- Add noise reduction before recognition.
-- Support long audio files by splitting them into smaller parts.
-- Build a simple web interface for easier use.
--Add translation support after transcription.
 
+- Support additional audio formats such as MP3, AAC, and M4A.
+- Split long recordings into smaller segments for processing.
+- Apply noise reduction to improve recognition quality.
+- Add a simple web interface.
+- Introduce translation functionality after transcription.
 
 ## Learning Outcomes
 
 Through this project, I learned:
-How a speech-to-text system works at a basic level
-How audio recordings can be used as input in a Python program
-How to use the SpeechRecognition library
-How to use a pretrained speech recognition model instead of training a model from scratch
-How language codes affect speech recognition accuracy
-How to handle different languages such as English, Telugu, Hindi, Tamil, and Kannada
-How to validate user input such as file paths and language choices
-How to handle basic errors using try-except
-How to save recognized text into an output file
-How to use a default output file name when the user leaves input empty
-Why clear speech gives better results than songs, noisy audio, or unclear pronunciation
-How to create a virtual environment for a Python project
-How to document a project using a README.md file
+
+- How a basic speech-to-text application works.
+- How to use audio recordings as input in Python.
+- How to integrate the SpeechRecognition library.
+- How to use a pretrained speech recognition service instead of training a model from scratch.
+- How language codes influence speech recognition.
+- How to process speech in multiple languages.
+- How to validate file paths and user inputs.
+- How to handle errors using exception handling.
+- How to save recognized text into UTF-8 files.
+- How to create and manage Python virtual environments.
+
+## Author
+
+Developed as a Python project to explore speech recognition and multilingual audio transcription.

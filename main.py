@@ -15,24 +15,25 @@ language_codes = {
 def convert_audio_to_text(audio_file_path, language_code):
     recognizer = sr.Recognizer()
 
-    # Read the complete audio file before sending it for recognition
-    with sr.AudioFile(audio_file_path) as source:
-        print("Reading audio file...")
-        audio_data = recognizer.record(source)
-
     try:
-        # Google Speech Recognition uses a pretrained model and requires internet access
+        with sr.AudioFile(audio_file_path) as source:
+            print("Reading audio file...")
+            audio_data = recognizer.record(source)
+
         print("Converting speech to text...")
-        text = recognizer.recognize_google(audio_data, language=language_code)
+        text = recognizer.recognize_google(
+            audio_data,
+            language=language_code
+        )
         return text
 
     except sr.UnknownValueError:
-        # Runs when the speech is unclear or cannot be understood
-        return "Sorry, the speech was not clear enough to understand."
+        print("Sorry, the speech was not clear enough to understand.")
+        return None
 
     except sr.RequestError:
-        # Runs when there is a network/API connection problem
-        return "Could not connect to the speech recognition service."
+        print("Could not connect to the speech recognition service.")
+        return None
 
 def select_language():
     language_list = list(language_codes.items())
@@ -45,13 +46,13 @@ def select_language():
 
     if not choice.isdigit():
         print("Invalid choice. Please enter a number.")
-        exit()
+        return None
 
     choice = int(choice)
 
     if choice < 1 or choice > len(language_list):
         print("Invalid choice. Please choose a number from the list.")
-        exit()
+        return None
 
     selected_language_name, selected_language_code = language_list[choice - 1]
     print("Selected language:", selected_language_name)
@@ -64,23 +65,33 @@ def main():
 
     if not os.path.exists(audio_path):
         print("Audio file not found. Please check the file path.")
-        exit()
+        return
 
     language = select_language()
+    if language is None:
+        return
 
     result = convert_audio_to_text(audio_path, language)
+
+    if result is None:
+        return
 
     print("\nRecognized Text:")
     print(result)
 
     output_file = input("\nEnter output file name: ")
+
     if output_file == "":
         output_file = "output.txt"
 
+    if os.path.abspath(output_file) == os.path.abspath(audio_path):
+        print("Error: Output file cannot be the same as the input audio file.")
+        return
+
     # UTF-8 keeps Indian language text readable in the output file
-    
     with open(output_file, "w", encoding="utf-8") as file:
         file.write(result)
+
     print("\nText saved to", output_file)
 
 if __name__ == "__main__":
